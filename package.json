@@ -1,0 +1,12 @@
+{
+  "name": "aicut-studio-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end Playwright test harness for AiCUT Studio",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

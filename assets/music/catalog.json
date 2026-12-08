@@ -1,0 +1,86 @@
+[
+  {
+    "id": "builtin_upbeat_reel",
+    "title": "That Upbeat Feeling",
+    "creator": "Jamendo Open Audio",
+    "genre": "Upbeat Pop / Reels",
+    "mood": "energetic",
+    "bpm": 122,
+    "duration_sec": 140,
+    "filename": "upbeat_reels.mp3",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1282298&format=mp32",
+    "license": "CC-BY (Jamendo)"
+  },
+  {
+    "id": "builtin_lofi_chill",
+    "title": "Midnight Lofi Chill",
+    "creator": "Jamendo Open Audio",
+    "genre": "Lo-Fi / Talking Head",
+    "mood": "chill",
+    "bpm": 86,
+    "duration_sec": 139,
+    "filename": "lofi_chill.mp3",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1865545&format=mp32",
+    "license": "CC-BY (Jamendo)"
+  },
+  {
+    "id": "builtin_ambient_piano",
+    "title": "Distant Horizon Piano",
+    "creator": "Jamendo Open Audio",
+    "genre": "Cinematic / Story",
+    "mood": "cinematic",
+    "bpm": 94,
+    "duration_sec": 166,
+    "filename": "cinematic_horizon.mp3",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=2037894&format=mp32",
+    "license": "CC-BY (Jamendo)"
+  },
+  {
+    "id": "builtin_corporate_clean",
+    "title": "Modern Creator Groove",
+    "creator": "Jamendo Open Audio",
+    "genre": "Product / Founder Tech",
+    "mood": "focus",
+    "bpm": 114,
+    "duration_sec": 190,
+    "filename": "creator_groove.mp3",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=2037893&format=mp32",
+    "license": "CC-BY (Jamendo)"
+  },
+  {
+    "id": "builtin_synth_drive",
+    "title": "Neon Drive Synth",
+    "creator": "AiCUT Synth Studio",
+    "genre": "Action / Speed-Ramp",
+    "mood": "intense",
+    "bpm": 134,
+    "duration_sec": 32,
+    "filename": "neon_drive_synth.wav",
+    "url": "",
+    "license": "Royalty-Free Built-in"
+  },
+  {
+    "id": "builtin_moody_docu",
+    "title": "Midnight Tension Pulse",
+    "creator": "AiCUT Cinema Studio",
+    "genre": "Documentary / Dark Luxury",
+    "mood": "moody",
+    "bpm": 90,
+    "duration_sec": 24,
+    "filename": "moody_docu.wav",
+    "url": "",
+    "license": "Royalty-Free Built-in"
+  },
+  {
+    "id": "builtin_soft_vlog_keys",
+    "title": "Warm Tape Keys",
+    "creator": "AiCUT Vlog Studio",
+    "genre": "Aesthetic / Minimal Vlog",
+    "mood": "warm",
+    "bpm": 82,
+    "duration_sec": 24,
+    "filename": "soft_vlog_keys.wav",
+    "url": "",
+    "license": "Royalty-Free Built-in"
+  }
+]

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiCUT — Automated AI Video Editing Studio</title>
+  <link rel="stylesheet" href="/static/landing.css" />
+  <link rel="stylesheet" href="/static/css/live_preview.css" />
+</head>
+<body>
+  <!-- TOP STICKY GLASS NAVBAR -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo-link">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#6C5CE7"/>
+            <path d="M9.4 7.5L16.5 12L9.4 16.5V7.5Z" fill="#FAF9F6"/>
+          </svg>
+        </span>
+        <span>AiCUT</span>
+      </a>
+
+      <nav class="header-nav">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#presets">Presets</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-k-trigger" id="openCmdPaletteBtn" title="Command Palette">
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a href="/projects" class="nav-link-dim hidden" id="navProjectsLink">My Projects</a>
+        <a href="/login" class="nav-link-dim" id="navSignInLink">Sign in</a>
+        <a href="/projects" class="nav-link-dim hidden" id="navUserChip"></a>
+        <a href="/studio" class="nav-link-dim">Open Studio</a>
+        <a href="/studio" class="nav-cta-pill">Start editing</a>
+      </div>
+    </div>
+    <div class="header-scroll-track" aria-hidden="true">
+      <div class="header-scroll-fill" id="scrollProgressBar"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO WITH LIVE SHOOTING-STAR CANVAS + AURORA + 3D BORDER-BEAM STUDIO -->
+    <section class="hero-section">
+      <canvas id="starfieldCanvas" class="starfield-canvas" aria-hidden="true"></canvas>
+      <div class="hero-aurora" aria-hidden="true"></div>
+
+      <div class="container hero-copy">
+        <a href="/studio" class="ann-pill anim-up">
+          <span class="ann-glow-dot"></span>
+          <span>AiCUT Studio · 14 Styles · Shader Transitions · True-Peak Master</span>
+          <span class="ann-arrow">›</span>
+        </a>
+
+        <h1 class="hero-title anim-up d1">
+          AiCUT is a better way<br />
+          to edit raw videos
+        </h1>
+
+        <p class="hero-sub anim-up d2">
+          Meet the system for automated video post-production. Drop raw footage of any duration, attach a reference video to clone its exact feel, and ship studio-ready edits in minutes.
+        </p>
+
+        <div class="hero-aspect-pills anim-up d2" id="heroAspectPills" role="group" aria-label="Target aspect ratio">
+          <button type="button" class="ha-pill active" data-aspect="9:16">9:16 Reels / Shorts</button>
+          <button type="button" class="ha-pill" data-aspect="16:9">16:9 YouTube</button>
+          <button type="button" class="ha-pill" data-aspect="1:1">1:1 Square</button>
+        </div>
+
+        <div class="hero-ctas anim-up d3">
+          <a href="/studio?aspect=9:16" class="btn-light-glow" id="heroStartCta">
+            <span>Start editing</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <a href="#showcase" class="btn-subtle-link">
+            <span>Watch live engine</span>
+            <span>›</span>
+          </a>
+        </div>
+
+        <!-- DIRECT HERO DRAG & DROP ONBOARDING -->
+        <div class="hero-dropzone anim-up d4" id="heroDropzone" tabindex="0" role="button" aria-label="Drop video clips to launch AI editing studio">
+          <input id="heroFileInput" type="file" accept="video/*" multiple hidden />
+          <div class="hd-icon">⬆</div>
+          <div class="hd-copy">
+            <strong id="heroDropTitle">Drop raw clips here to launch straight into Studio</strong>
+            <span id="heroDropSub">Instant 540p H.264 proxy · SHA-256 audio peaks · Auto timeline</span>
+          </div>
+          <span class="hd-browse-pill">Browse MP4/MOV</span>
+        </div>
+      </div>
+
+      <!-- DRAMATIC 3D PERSPECTIVE TILTED STUDIO SHOWCASE WITH SPINNING BORDER BEAM -->
+      <div class="perspective-stage anim-up d4" id="showcase">
+        <!-- Floating Foreground Glass Card (outside 3D tilt hit-test tree) -->
+        <div class="floating-dna-card" id="floatingDnaCard">
+          <div class="fdc-head">
+            <span class="fdc-dot"></span>
+            <span>Reference DNA Synced</span>
+            <span class="fdc-pct">98%</span>
+          </div>
+          <div class="fdc-stats">
+            <div><span>Cut Avg</span><strong id="floatCut">1.8s</strong></div>
+            <div><span>Zoom</span><strong id="floatZoom">1.09x</strong></div>
+            <div><span>Audio</span><strong id="floatLufs">-13.5 LUFS</strong></div>
+          </div>
+        </div>
+
+        <div class="stage-depth-wrap" id="tiltStage">
+
+          <!-- Outer Spinning Conic Border Beam Frame -->
+          <div class="beam-frame">
+            <div class="beam-spinner" aria-hidden="true"></div>
+            <div class="beam-inner">
+              <!-- App Window Header -->
+              <div class="win-topbar">
+                <div class="win-dots"><i></i><i></i><i></i></div>
+                <div class="win-title">
+                  <span class="wt-badge">AiCUT</span>
+                  <span>founder_raw_take.mov</span>
+                  <span class="wt-plus">+</span>
+                  <span class="wt-ref">ref_viral_style.mp4</span>
+                </div>
+                <div class="win-tabs" id="heroModeTabs" role="tablist" aria-label="Live AI Edit Presets">
+                  <button type="button" class="w-tab active" data-mode="high_retention" data-variant="high_retention">High-Retention Shorts</button>
+                  <button type="button" class="w-tab" data-mode="clean_docu" data-variant="clean_docu">Clean Documentary</button>
+                  <button type="button" class="w-tab" data-mode="cinematic_look" data-variant="cinematic_look">Cinematic Look</button>
+                  <button type="button" class="w-tab" data-mode="fast_dynamic" data-variant="fast_dynamic">Fast Dynamic Cut</button>
+                </div>
+              </div>
+
+              <!-- 3-Pane Live Software Workspace -->
+              <div class="win-workspace">
+                <!-- Sidebar -->
+                <aside class="win-sb">
+                  <div class="wsb-head">
+                    <span class="wsb-ava">R</span>
+                    <span>AiCUT Studio</span>
+                    <kbd>⌘K</kbd>
+                  </div>
+                  <div class="wsb-sec">STUDIO ENGINE</div>
+                  <div class="wsb-row active"><i class="d indigo"></i> AI Director <span class="cnt" id="agentStepTag">4 Styles</span></div>
+                  <div class="wsb-row"><i class="d cyan"></i> 540p Proxy <span class="cnt">60fps</span></div>
+                  <div class="wsb-row"><i class="d amber"></i> Style DNA <span class="cnt">98%</span></div>
+                  <div class="wsb-row"><i class="d green"></i> pedalboard <span class="cnt">-13.5</span></div>
+
+                  <div class="wsb-sec">AGENT LOG</div>
+                  <div class="agent-feed" id="agentFeed">
+                    <div class="af-line on">✓ Whisper word timestamps</div>
+                    <div class="af-line">✓ Dropped silent retakes</div>
+                    <div class="af-line">↻ Syncing 4 EDL styles</div>
+                    <div class="af-line">● Live GPU compositor</div>
+                  </div>
+
+                  <div class="wsb-sec">PRO SHORTCUTS</div>
+                  <div class="sb-keys-wrap">
+                    <span><kbd>Space</kbd> Play</span>
+                    <span><kbd>J/K/L</kbd> Shuttle</span>
+                    <span><kbd>S</kbd> Split</span>
+                    <span><kbd>⌘Z</kbd> Undo</span>
+                  </div>
+                </aside>
+
+                <!-- Center: Live Cut Queue + Sweeping Playhead NLE Timeline -->
+                <section class="win-center">
+                  <div class="wc-bar">
+                    <span class="wc-title">Edit Decision Timeline</span>
+                    <span class="wc-pill" id="heroQueueBadge">14:22 raw → 0:54 master</span>
+                  </div>
+
+                  <div class="cut-list" id="heroCutQueue">
+                    <div class="cl-row active" data-cut="0">
+                      <span class="cl-dot"></span>
+                      <span class="cl-id">CUT-01</span>
+                      <span class="cl-txt">“Here is why 90% of raw clips lose viewers in 3s...”</span>
+                      <span class="cl-tag t-indigo">Hook · 1.00x</span>
+                    </div>
+                    <div class="cl-row trimmed" data-cut="1">
+                      <span class="cl-dot red"></span>
+                      <span class="cl-id">TRIM</span>
+                      <span class="cl-txt">[3.4s dead air + false-start retake collapsed]</span>
+                      <span class="cl-tag t-red">-3.4s</span>
+                    </div>
+                    <div class="cl-row" data-cut="2">
+                      <span class="cl-dot"></span>
+                      <span class="cl-id">CUT-02</span>
+                      <span class="cl-txt">“Drop any footage, attach a reference video...”</span>
+                      <span class="cl-tag t-cyan">Zoom 1.09x</span>
+                    </div>
+                    <div class="cl-row" data-cut="3">
+                      <span class="cl-dot"></span>
+                      <span class="cl-id">CUT-03</span>
+                      <span class="cl-txt">B-Roll: Studio camera slider highlight cut</span>
+                      <span class="cl-tag t-amber">Scene Cut</span>
+                    </div>
+                  </div>
+
+                  <!-- Live Studio Engine Telemetry Strip -->
+                  <div class="studio-param-grid" id="heroParamStrip">
+                    <div class="sp-card">
+                      <span>SILENCE &amp; TIMING</span>
+                      <strong id="paramSilence">auto-editor · Tight</strong>
+                      <small id="paramSilenceSub">-3.4s dead air removed</small>
+                    </div>
+                    <div class="sp-card">
+                      <span>MOTION &amp; OVERLAP</span>
+                      <strong id="paramZoom">Ease-Out · 1.15x</strong>
+                      <small id="paramZoomSub">Spring hook punch-in</small>
+                    </div>
+                    <div class="sp-card">
+                      <span>CAPTIONS &amp; LOOK</span>
+                      <strong id="paramCaptions">Karaoke · Vibrant</strong>
+                      <small id="paramCaptionsSub">Active word highlight</small>
+                    </div>
+                    <div class="sp-card">
+                      <span>AUDIO MASTERING</span>
+                      <strong id="paramAudio">-13.5 LUFS · Duck</strong>
+                      <small id="paramAudioSub">pedalboard vocal EQ</small>
+                    </div>
+                  </div>
+
+                  <!-- Live Playhead 4-Track Studio NLE Deck (V1 / T1 / A1 / K1) -->
+                  <div class="live-nle">
+                    <div class="nle-playhead" id="nlePlayhead"></div>
+                    <div class="nle-track-row">
+                      <span class="nt-lbl">V1</span>
+                      <div class="nt-clips">
+                        <span class="nt-c c1">Hook 1.0x</span>
+                        <span class="nt-c c2">Pitch · 1.15x</span>
+                        <span class="nt-c c3">B-Roll Cut</span>
+                        <span class="nt-c c4">Payoff · 1.11x</span>
+                      </div>
+                    </div>
+                    <div class="nle-track-row">
+                      <span class="nt-lbl">T1</span>
+                      <div class="nt-caps" id="heroCapLane">
+                        <span class="nc on">DROP</span>
+                        <span class="nc">RAW</span>
+                        <span class="nc">CLIPS</span>
+                        <span class="nc">CLONE</span>
+                        <span class="nc">FEEL</span>
+                      </div>
+                    </div>
+                    <div class="nle-track-row">
+                      <span class="nt-lbl">A1</span>
+                      <div class="nt-wave">
+                        <canvas id="heroWaveCanvas" width="540" height="28"></canvas>
+                      </div>
+                    </div>
+                    <div class="nle-track-row">
+                      <span class="nt-lbl">K1</span>
+                      <div class="nt-kf" id="heroKfLane">
+                        <span class="kf-chip">◆ 1.00x → 1.15x ease-out</span>
+                        <span class="kf-chip">◆ +14% Vibrant LUT</span>
+                        <span class="kf-chip">◆ Edge Snap On</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Right: Zero-Lag 540p Live EDL Video Compositor Preview -->
+                <aside class="win-preview-pane">
+                  <div class="wp-head">
+                    <span>LIVE 540p COMPOSITOR</span>
+                    <span class="wp-tc" id="heroTimecode">00:00:00:00</span>
+                  </div>
+                  <div class="wp-canvas-wrap">
+                    <div class="lp-stage-frame">
+                      <div class="lp-viewport" id="heroLiveViewport" data-aspect="9:16">
+                        <video id="heroLiveVideo" class="lp-video" muted loop playsinline preload="metadata" data-user-muted="true"></video>
+                        <canvas id="heroPreviewCanvas" width="230" height="290" class="hidden"></canvas>
+                        <div id="heroOverlayRoot" class="lp-overlay-root">
+                          <div id="heroTintEl" class="lp-grade-tint"></div>
+                          <div id="heroGrainEl" class="lp-grain-overlay"></div>
+                          <div id="heroFxEl" class="lp-transition-fx"></div>
+                          <div class="lp-top-progress hidden"><i id="heroTopProgFill"></i></div>
+                          <div id="heroHookBanner" class="lp-hook-banner hidden"></div>
+                          <div id="heroCaptionLayer" class="lp-caption-layer"></div>
+                          <span id="heroLiveBadge" class="lp-live-badge">High-Retention · 9:16</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lp-demo-controls" id="landingLiveCustomizer">
+                    <div class="lc-ratio-pills" id="landingRatioPills" role="group" aria-label="Demo aspect ratio">
+                      <button type="button" class="lc-ratio-btn active" data-aspect="9:16">9:16</button>
+                      <button type="button" class="lc-ratio-btn" data-aspect="16:9">16:9</button>
+                      <button type="button" class="lc-ratio-btn" data-aspect="1:1">1:1</button>
+                    </div>
+                    <button type="button" class="lc-ratio-btn" id="heroSoundToggleBtn" title="Toggle preview audio">🔇 Mute</button>
+                  </div>
+                  <div class="lp-demo-custom">
+                    <select id="landingCapSelect" class="lc-select" title="Live caption style">
+                      <option value="karaoke_bold">Karaoke</option>
+                      <option value="subtle_minimal">Lower-3rd</option>
+                      <option value="clean_wide">Wide Clean</option>
+                      <option value="kinetic_pop">Kinetic</option>
+                      <option value="none">Caps Off</option>
+                    </select>
+                    <select id="landingColorSelect" class="lc-select" title="Live color look">
+                      <option value="vibrant">Vibrant</option>
+                      <option value="clean">Natural</option>
+                      <option value="warm_film">Warm Film</option>
+                      <option value="teal_cinema">Teal Cinema</option>
+                      <option value="mono_noir">Mono Noir</option>
+                    </select>
+                    <select id="landingZoomSelect" class="lc-select" title="Live zoom intensity">
+                      <option value="punchy">Hook Punch</option>
+                      <option value="medium">Medium</option>
+                      <option value="subtle">Ken Burns</option>
+                      <option value="off">Zoom Off</option>
+                    </select>
+                  </div>
+                  <div class="wp-caption-note" id="insPrompt">Instant 4-style preview over cached 540p H.264 stream — zero server renders.</div>
+                </aside>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-bottom-fade" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFINITE SMOOTH MARQUEE CAPABILITY STRIP -->
+    <section class="marquee-section">
+      <div class="marquee-mask">
+        <div class="marquee-track">
+          <span>FFmpeg 9 Master Renderer</span>
+          <span>faster-whisper Word Sync</span>
+          <span>Reference Style DNA</span>
+          <span>Retake &amp; Silence Assassin</span>
+          <span>Kinetic ASS Captions</span>
+          <span>Sidechain Music Ducking</span>
+          <span>Gemini Multimodal Director</span>
+          <span>FFmpeg 9 Master Renderer</span>
+          <span>faster-whisper Word Sync</span>
+          <span>Reference Style DNA</span>
+          <span>Retake &amp; Silence Assassin</span>
+          <span>Kinetic ASS Captions</span>
+          <span>Sidechain Music Ducking</span>
+          <span>Gemini Multimodal Director</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZON LIGHT BEAM DIVIDER -->
+    <div class="horizon-divider" aria-hidden="true">
+      <div class="hd-beam"></div>
+    </div>
+
+    <!-- SECTION 1: LINEAR SPOTLIGHT BENTO GRID -->
+    <section class="section container" id="features">
+      <div class="section-intro reveal">
+        <div class="eyebrow">ENGINEERED FOR CREATORS</div>
+        <h2>Made for modern<br />video workflows</h2>
+        <p>AiCUT removes hours of scrubbing timelines, cutting dead air, and styling captions—giving every raw recording the exact pace and polish of a senior human editor.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Bento Card 1: Animated Reference DNA Radar -->
+        <article class="bento-card span-2 spotlight-card reveal">
+          <div class="bc-visual dna-anim-stage">
+            <div class="dna-node src">
+              <span class="dn-lbl">REFERENCE CLIP</span>
+              <strong>viral_creator_ref.mp4</strong>
+              <div class="dn-bars"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="dna-beam">
+              <span class="beam-pulse"></span>
+              <code>STYLE DNA EXTRACTED</code>
+            </div>
+            <div class="dna-node dst">
+              <span class="dn-lbl">APPLIED SPECS</span>
+              <div class="dn-metrics">
+                <span>1.4s Avg Cut</span>
+                <span>+14% Sat</span>
+                <span>-13.5 LUFS</span>
+                <span>1.09x Zoom</span>
+              </div>
+            </div>
+          </div>
+          <div class="bc-copy">
+            <h3>Upload a reference video. Clone its feel.</h3>
+            <p>Drop any edited video you admire. AiCUT measures its shot cadence, brightness/contrast/saturation curve, aspect framing, and loudness (LUFS)—then applies that exact DNA to your raw footage.</p>
+          </div>
+        </article>
+
+        <!-- Bento Card 2: Animated Silence Collapse -->
+        <article class="bento-card spotlight-card reveal d1">
+          <div class="bc-visual silence-anim-box">
+            <div class="sa-row">
+              <span class="sa-seg keep">Hook</span>
+              <span class="sa-seg drop">um... 3.2s</span>
+              <span class="sa-seg keep">Insight</span>
+              <span class="sa-seg drop">retake</span>
+            </div>
+            <div class="sa-arrow">↓ Collapsed cleanly</div>
+            <div class="sa-row tight">
+              <span class="sa-seg keep">Hook</span>
+              <span class="sa-seg keep">Insight</span>
+              <span class="sa-seg keep">Payoff</span>
+            </div>
+          </div>
+          <div class="bc-copy">
+            <h3>Retake &amp; silence assassin</h3>
+            <p>Automatically cuts awkward pauses and false-start retakes when you restart a sentence—keeping only your sharpest delivery.</p>
+          </div>
+        </article>
+
+        <!-- Bento Card 3: Live Kinetic Subtitles -->
+        <article class="bento-card spotlight-card reveal d1">
+          <div class="bc-visual kinetic-box">
+            <div class="kb-frame">
+              <div class="kb-words" id="bentoKineticWords">
+                <span>MAKE</span>
+                <span class="lit">EVERY</span>
+                <span>CUT</span>
+                <span>POP</span>
+              </div>
+            </div>
+          </div>
+          <div class="bc-copy">
+            <h3>Word-synced kinetic captions</h3>
+            <p>Active word highlighting for Shorts &amp; Reels, crisp minimal phrases for YouTube, or caption-free for filmic cuts.</p>
+          </div>
+        </article>
+
+        <!-- Bento Card 4: Any Duration + Music Auto-Ducking -->
+        <article class="bento-card span-2 spotlight-card reveal d2">
+          <div class="bc-visual duck-anim-stage">
+            <div class="duck-lane">
+              <span>VOICE</span>
+              <div class="dl-wave voice"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="duck-lane">
+              <span>MUSIC</span>
+              <div class="dl-wave music"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="bc-copy">
+            <h3>Any duration + broadcast audio mastering</h3>
+            <p>Ingests 15-second phone takes or 40-minute raw recordings, normalizes mixed resolutions &amp; silent B-roll, sidechain-ducks music under speech, and masters to -14 LUFS.</p>
+          </div>
+        </article>
+
+        <!-- Bento Card 5: Dual-Stream 540p Proxy + 4-Variant Live Engine -->
+        <article class="bento-card span-2 spotlight-card reveal d2">
+          <div class="bc-visual proxy-bench-stage">
+            <div class="pbs-col">
+              <span class="dn-lbl">BROWSER COMPOSITOR (540p PROXY)</span>
+              <div class="pbs-pills">
+                <span class="pbs-chip on">High-Retention</span>
+                <span class="pbs-chip">Clean Docu</span>
+                <span class="pbs-chip">Cinematic</span>
+                <span class="pbs-chip">Fast Dynamic</span>
+              </div>
+            </div>
+            <div class="dna-beam">
+              <span class="beam-pulse"></span>
+              <code>0ms SWITCH</code>
+            </div>
+            <div class="pbs-col">
+              <span class="dn-lbl">CLOUD EXPORT ON DEMAND</span>
+              <div class="pbs-export">
+                <strong>Full-Res FFmpeg + pedalboard</strong>
+                <span>Triggered only when you click Export</span>
+              </div>
+            </div>
+          </div>
+          <div class="bc-copy">
+            <h3>Preview 4 AI styles at 60fps before spending render time</h3>
+            <p>AiCUT transcribes once, generates 4 distinct ProjectEDL edits, and composites zooms, color LUTs, transitions, and captions live over a 540p H.264 proxy—saving full cloud export strictly for your chosen cut.</p>
+          </div>
+        </article>
+
+        <!-- Bento Card 6: Pro 4-Track Timeline & AI Co-Pilot Diff -->
+        <article class="bento-card spotlight-card reveal d2">
+          <div class="bc-visual nle-mini-stage">
+            <div class="nms-tracks">
+              <span class="nms-row"><b>V1</b><i>Hook</i><i>Main Cut</i><i>B-Roll</i></span>
+              <span class="nms-row"><b>K1</b><i class="kf">Ease-Out 1.15x</i><i class="kf">Ken Burns</i></span>
+              <span class="nms-diff">+ AI Diff: Warm Film · 0.35s J-Cut → Apply</span>
+            </div>
+            <div class="nms-keys">
+              <kbd>Space</kbd><kbd>J/K/L</kbd><kbd>S</kbd><kbd>Ctrl Z</kbd>
+            </div>
+          </div>
+          <div class="bc-copy">
+            <h3>Pro 4-track timeline &amp; non-destructive AI Diff</h3>
+            <p>Scrub with magnetic edge snapping, split at playhead, undo/redo every edit cleanly, or preview natural-language AI Co-Pilot changes before applying.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STICKY SCROLL-STORYTELLING WORKFLOW -->
+    <section class="band-section" id="workflow">
+      <div class="horizon-divider top" aria-hidden="true"><div class="hd-beam"></div></div>
+      <div class="wf-scroll-track">
+        <div class="container wf-sticky-box">
+          <div class="wf-head-compact">
+            <div class="eyebrow">SCROLL STORYTELLING · HOW IT WORKS</div>
+            <h2 class="sec-heading">From messy camera roll to final cut</h2>
+          </div>
+
+          <div class="wf-grid">
+            <div class="wf-nav-wrap">
+              <div class="wf-spine" aria-hidden="true"><div class="wf-spine-fill" id="wfSpineFill"></div></div>
+              <div class="wf-nav" id="workflowSteps">
+                <button type="button" class="wf-btn active" data-step="0">
+                  <span class="wf-idx">01</span>
+                  <div>
+                    <strong>Drop raw clips of any duration</strong>
+                    <p>Single or multi-clip uploads, mixed phone/camera resolutions, and silent B-roll supported seamlessly.</p>
+                  </div>
+                </button>
+                <button type="button" class="wf-btn" data-step="1">
+                  <span class="wf-idx">02</span>
+                  <div>
+                    <strong>Select from 14 styles or clone a reference</strong>
+                    <p>Pick from Hormozi Black-Pill, Dark Luxury, 2.5D Docu, Blur Recap &amp; more — or extract DNA from any reference clip.</p>
+                  </div>
+                </button>
+                <button type="button" class="wf-btn" data-step="2">
+                  <span class="wf-idx">03</span>
+                  <div>
+                    <strong>AI Director builds the cut plan</strong>
+                    <p>Trims dead air and retakes, highlights strong hooks, and weaves B-roll to hit your exact duration.</p>
+                  </div>
+                </button>
+                <button type="button" class="wf-btn" data-step="3">
+                  <span class="wf-idx">04</span>
+                  <div>
+                    <strong>Watch, tweak &amp; export MP4</strong>
+                    <p>Review the cut-by-cut timeline and re-edit via prompt in seconds without re-uploading anything.</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Animated Visual Scene Stage -->
+            <div class="wf-stage">
+              <div class="wf-stage-frame">
+                <div class="wsf-header">
+                  <span class="wsf-title" id="wfSceneTitle">01 · Multi-Clip Smart Ingest</span>
+                  <span class="wsf-status" id="wfSceneBadge">NORMALIZING</span>
+                </div>
+                <div class="wsf-body" id="wfSceneBody"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LIVE PLAYABLE EDITING RECIPES (12 Styles Showcase + 1-Click Clone) -->
+    <div class="horizon-divider" aria-hidden="true"><div class="hd-beam"></div></div>
+    <section class="section container" id="presets">
+      <div class="sec-head-row reveal">
+        <div>
+          <div class="eyebrow">READY IN ONE CLICK · LIVE RENDERED SAMPLES</div>
+          <h2 class="sec-heading">14 creator styles &amp; playable recipes</h2>
+        </div>
+        <div class="ls-head-actions">
+          <div class="ls-filter-bar" id="landingShowcaseFilters">
+            <button type="button" class="ls-ftab active" data-lsf="all">All 12</button>
+            <button type="button" class="ls-ftab" data-lsf="shorts">Fast Shorts</button>
+            <button type="button" class="ls-ftab" data-lsf="docu">Docu &amp; Noir</button>
+            <button type="button" class="ls-ftab" data-lsf="recap">Recap &amp; Vlog</button>
+            <button type="button" class="ls-ftab" data-lsf="landscape">16:9 / 4:5</button>
+          </div>
+          <a href="/studio" class="btn-subtle-link">Open Studio ›</a>
+        </div>
+      </div>
+
+      <div id="landingShowcaseGrid" class="ls-grid reveal">
+        <a href="/studio?style=viral_short" class="preset-card spotlight-card">
+          <div class="pc-top"><span class="pc-dot cyan"></span><span class="pc-ratio">9:16</span></div>
+          <h3>Viral Short-Form</h3>
+          <p>Aggressive silence cleanup, 1.09x alternating zooms, and active gold karaoke subtitles.</p>
+          <span class="pc-go">Open in Studio →</span>
+        </a>
+        <a href="/studio?style=hormozi_pill" class="preset-card spotlight-card">
+          <div class="pc-top"><span class="pc-dot green"></span><span class="pc-ratio">9:16</span></div>
+          <h3>Hormozi Black-Pill</h3>
+          <p>High-contrast black pill captions, gold highlight word focus &amp; flash-white beat cuts.</p>
+          <span class="pc-go">Open in Studio →</span>
+        </a>
+        <a href="/studio?style=docu_thriller" class="preset-card spotlight-card">
+          <div class="pc-top"><span class="pc-dot indigo"></span><span class="pc-ratio">LETTERBOX</span></div>
+          <h3>2.5D Docu Thriller</h3>
+          <p>Teal-cinema matte bars, 35mm film grain, dossier header pill &amp; suspense dip cuts.</p>
+          <span class="pc-go">Open in Studio →</span>
+        </a>
+        <a href="/studio?style=blur_recap" class="preset-card spotlight-card">
+          <div class="pc-top"><span class="pc-dot amber"></span><span class="pc-ratio">BLUR 9:16</span></div>
+          <h3>Blur-Canvas Story Recap</h3>
+          <p>Preserves full widescreen action over a Gaussian blur backdrop with crisp 1-word captions.</p>
+          <span class="pc-go">Open in Studio →</span>
+        </a>
+      </div>
+
+      <div class="ls-more-styles reveal">
+        <span class="ls-more-lbl">ALL 14 STUDIO PRESETS:</span>
+        <a href="/studio?style=viral_short" class="ls-style-pill">Viral Short-Form</a>
+        <a href="/studio?style=hormozi_pill" class="ls-style-pill">Hormozi Black-Pill</a>
+        <a href="/studio?style=ugc_ad" class="ls-style-pill">UGC / Product Ad</a>
+        <a href="/studio?style=dark_luxury" class="ls-style-pill">Dark Luxury Serif</a>
+        <a href="/studio?style=docu_thriller" class="ls-style-pill">2.5D Docu Thriller</a>
+        <a href="/studio?style=scrapbook_edu" class="ls-style-pill">Scrapbook Explainer</a>
+        <a href="/studio?style=blur_recap" class="ls-style-pill">Blur-Canvas Recap</a>
+        <a href="/studio?style=speed_montage" class="ls-style-pill">Action Speed-Ramp</a>
+        <a href="/studio?style=velocity_fx" class="ls-style-pill">Velocity Chromatic</a>
+        <a href="/studio?style=aesthetic_vlog" class="ls-style-pill">Aesthetic Mini-Vlog</a>
+        <a href="/studio?style=asmr_macro" class="ls-style-pill">Macro ASMR Tactile</a>
+        <a href="/studio?style=podcast_clip" class="ls-style-pill">Podcast 4:5 Blur</a>
+        <a href="/studio?style=talking_head" class="ls-style-pill">Clean Talking Head</a>
+        <a href="/studio?style=cinematic" class="ls-style-pill">Cinematic Dissolve</a>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SUBSCRIPTION PRICING ROADMAP -->
+    <div class="horizon-divider" aria-hidden="true"><div class="hd-beam"></div></div>
+    <section class="section container" id="pricing">
+      <div class="sec-head-row reveal">
+        <div>
+          <div class="eyebrow">SCALE ROADMAP</div>
+          <h2 class="sec-heading">Test free locally today.<br />Scale to subscriptions tomorrow.</h2>
+        </div>
+        <div class="bill-toggle" id="billingToggle">
+          <button type="button" class="bt-opt active" data-plan="monthly">Monthly</button>
+          <button type="button" class="bt-opt" data-plan="yearly">Yearly · -20%</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid reveal">
+        <div class="p-card">
+          <div class="p-name">Local Studio</div>
+          <div class="p-val"><strong>$0</strong><span>/mo</span></div>
+          <p>Running directly on your PC right now for full real-world testing.</p>
+          <ul>
+            <li>Unlimited local raw clips</li>
+            <li>Reference Style DNA cloning</li>
+            <li>All 14 styles + zero watermarks</li>
+          </ul>
+          <a href="/studio" class="p-btn">Launch Studio Free</a>
+        </div>
+
+        <div class="p-card pro">
+          <div class="p-badge">Most Popular</div>
+          <div class="p-name">Creator Pro</div>
+          <div class="p-val"><strong data-monthly="$29" data-yearly="$23">$29</strong><span>/mo</span></div>
+          <p>Planned cloud tier for creators, founders, and podcasters shipping weekly.</p>
+          <ul>
+            <li>120 mins cloud footage / mo</li>
+            <li>4K exports &amp; Brand Kits</li>
+            <li>Gemini multimodal story curation</li>
+          </ul>
+          <a href="/studio" class="p-btn light">Preview in Studio</a>
+        </div>
+
+        <div class="p-card">
+          <div class="p-name">Agency Scale</div>
+          <div class="p-val"><strong data-monthly="$99" data-yearly="$79">$99</strong><span>/mo</span></div>
+          <p>Planned multi-client tier for agencies and production studios.</p>
+          <ul>
+            <li>600+ mins cloud footage / mo</li>
+            <li>Client Brand Taste profiles</li>
+            <li>Premiere &amp; Resolve XML export</li>
+          </ul>
+          <a href="/studio" class="p-btn">Open Studio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRE-FOOTER CELESTIAL HORIZON CTA -->
+    <section class="prefooter">
+      <div class="pf-horizon" aria-hidden="true"></div>
+      <div class="container pf-content reveal">
+        <h2>Stop scrubbing timelines.<br />Start shipping videos.</h2>
+        <p>Your local AiCUT engine is ready right now. Drop a clip and watch it work.</p>
+        <div class="pf-ctas">
+          <a href="/studio" class="btn-light-glow">Start editing free</a>
+          <button type="button" class="btn-dark-pill" id="closerCmdBtn">Press Ctrl K</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="f-left">
+      <strong>AiCUT</strong>
+      <span>· Cloud &amp; Local AI Video Studio</span>
+    </div>
+    <div class="f-links">
+      <a href="/studio">Studio</a>
+      <a href="#features">Features</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#presets">Presets</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+  </footer>
+
+  <!-- RAYCAST / LINEAR COMMAND PALETTE -->
+  <div id="cmdPalette" class="cmd-modal hidden" role="dialog" aria-modal="true">
+    <div class="cmd-backdrop" id="cmdBackdrop"></div>
+    <div class="cmd-box">
+      <div class="cmd-input-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="cmdSearchInput" type="text" placeholder="Type a command or jump to a preset..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <div id="landingToastContainer" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/static/js/runtime_config.js"></script>
+  <script src="/static/js/api_client.js"></script>
+  <script type="module" src="/static/landing.js"></script>
+</body>
+</html>

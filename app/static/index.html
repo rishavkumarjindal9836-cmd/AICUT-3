@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiCUT Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/css/live_preview.css" />
+</head>
+<body class="dark-theme">
+  <div class="studio-aurora" aria-hidden="true"></div>
+  <div class="studio-grid-bg" aria-hidden="true"></div>
+
+  <div class="app-shell" id="appShell">
+    <!-- LEFT NAVIGATION RAIL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="#" class="brand-lockup" id="navHomeBrand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#6C5CE7"/>
+              <path d="M9.4 7.5L16.5 12L9.4 16.5V7.5Z" fill="#FAF9F6"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">AiCUT</span>
+          <span class="brand-tag">STUDIO</span>
+        </a>
+        <button id="toggleSidebarBtn" class="icon-only-btn" type="button" title="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <line x1="9" y1="4" x2="9" y2="20"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">WORKSPACE</div>
+        <a href="/" class="nav-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+          </svg>
+          <span>Product home</span>
+        </a>
+        <a href="/projects" class="nav-item" id="navProjectsDashLink">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>My Projects</span>
+        </a>
+        <button type="button" class="nav-item active" id="navNewEdit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New edit</span>
+        </button>
+        <button type="button" class="nav-item" id="navMyEdits">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>My edits</span>
+          <span class="nav-count" id="navEditsCount">0</span>
+        </button>
+        <button type="button" class="nav-item" id="navStyleDna">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Clone Reference</span>
+        </button>
+
+        <div class="nav-section-label">PRESETS (14 STYLES)</div>
+        <button type="button" class="nav-item preset-nav active" data-style="viral_short">
+          <span class="p-dot cyan"></span>
+          <span>Viral Short-Form</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="hormozi_pill">
+          <span class="p-dot amber"></span>
+          <span>Hormozi Black-Pill</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="dark_luxury">
+          <span class="p-dot coral"></span>
+          <span>Dark Luxury Editorial</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="docu_thriller">
+          <span class="p-dot indigo"></span>
+          <span>2.5D Docu Thriller</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="scrapbook_edu">
+          <span class="p-dot green"></span>
+          <span>Scrapbook Explainer</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="blur_recap">
+          <span class="p-dot violet"></span>
+          <span>Blur-Canvas Recap</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="ugc_ad">
+          <span class="p-dot amber"></span>
+          <span>UGC / Product Ad</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="speed_montage">
+          <span class="p-dot coral"></span>
+          <span>Action Speed-Ramp</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="velocity_fx">
+          <span class="p-dot cyan"></span>
+          <span>Velocity Beat-Sync</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="aesthetic_vlog">
+          <span class="p-dot green"></span>
+          <span>Aesthetic Mini-Vlog</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="podcast_clip">
+          <span class="p-dot violet"></span>
+          <span>Podcast Quote Clip</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="talking_head">
+          <span class="p-dot indigo"></span>
+          <span>Clean Talking Head</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="cinematic">
+          <span class="p-dot green"></span>
+          <span>Cinematic Montage</span>
+        </button>
+        <button type="button" class="nav-item preset-nav" data-style="asmr_macro">
+          <span class="p-dot coral"></span>
+          <span>Macro ASMR Cuts</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="promo-border-wrap">
+          <div class="promo-spinner" aria-hidden="true"></div>
+          <button type="button" class="promo-card" id="sidebarEngineCard">
+            <span class="engine-dot"></span>
+            <span id="sidebarEngineLabel">Local Engine Active</span>
+          </button>
+        </div>
+
+        <div class="footer-icon-row">
+          <button type="button" class="icon-box" id="navInfoBtn" title="Engine status">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </button>
+          <button type="button" class="icon-box" id="openSettingsBtn" title="AI Director Settings">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-box" id="refreshHistoryBtn" title="Refresh history">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-box" id="openApiKeyIconBtn" title="Gemini API Key">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="account-pill">
+          <div class="g1-ring"><div class="avatar-inner" id="sidebarAvatarInitial">A</div></div>
+          <span class="account-name" id="sidebarAccountName">AiCUT Workspace</span>
+          <span class="pro-badge" id="sidebarAccountTier">CLOUD</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN STUDIO WORKSPACE -->
+    <main class="main-workspace" role="main">
+      <!-- Top Header Utility -->
+      <header class="studio-topbar">
+        <div class="st-left">
+          <button id="expandSidebarBtn" class="utility-icon-btn hidden" type="button" title="Open sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <line x1="9" y1="4" x2="9" y2="20"></line>
+            </svg>
+          </button>
+          <div class="engine-status-chip" id="engineStatusChip">
+            <span class="pulse-dot"></span>
+            <span id="engineBadgeText">FFmpeg + Whisper Local Engine Ready</span>
+          </div>
+        </div>
+
+        <div class="st-right">
+          <a href="/projects" class="btn-subtle hidden" id="studioUserChip" title="Manage projects & storage retention"></a>
+          <button type="button" class="btn-subtle hidden" id="studioSignOutBtn" title="Sign Out">Sign out</button>
+          <div class="mode-segmented" id="studioLevelToggle" role="group" aria-label="Studio experience level">
+            <button type="button" class="mode-seg-btn active" data-mode="simple">Simple</button>
+            <button type="button" class="mode-seg-btn" data-mode="pro">Pro Studio</button>
+          </div>
+          <button id="openStudioCmdBtn" class="cmd-trigger-pill" type="button" title="Command palette (Ctrl+K)">
+            <span>Quick commands</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button id="topSettingsBtn" class="utility-icon-btn" type="button" title="AI Director Settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- COMPOSER HOME VIEW -->
+      <div id="composerHome" class="console-start">
+        <div class="hero-header">
+          <h1 class="hero-text">Direct your raw footage with AiCUT</h1>
+          <p class="hero-sub">Drop unedited clips of any duration, attach a reference edit to clone its feel, and render frame-accurate MP4s.</p>
+        </div>
+
+        <!-- GUIDED 3-STEP BEGINNER FLOW -->
+        <div class="guided-steps-bar" id="guidedStepsBar">
+          <div class="g-step active" id="gStep1">
+            <span class="g-num">1</span>
+            <span>Add raw clips</span>
+          </div>
+          <span class="g-arrow">→</span>
+          <div class="g-step active" id="gStep2">
+            <span class="g-num">2</span>
+            <span>Pick goal or ref</span>
+          </div>
+          <span class="g-arrow">→</span>
+          <div class="g-step" id="gStep3">
+            <span class="g-num">3</span>
+            <span>Generate edit</span>
+          </div>
+          <span class="g-summary-pill" id="liveEstimatePill">Add clips to start · zero editing needed</span>
+        </div>
+
+        <!-- DRAFT PROJECT BANNER (Loaded when dropped directly from Landing Hero) -->
+        <div id="draftProjectBanner" class="draft-project-banner hidden">
+          <div class="dpb-head">
+            <span class="dpb-dot"></span>
+            <strong>Imported Project Media Ready</strong>
+            <span id="draftBannerText" class="mono-meta">Preparing 540p proxy...</span>
+          </div>
+          <div id="draftClipsPills" class="dpb-clips"></div>
+        </div>
+
+        <!-- INSTANT 4-STYLE LIVE BROWSER PREVIEW DECK (0 Cloud Credits Until Export) -->
+        <section id="draftLiveDeck" class="live-variant-deck hidden" aria-label="Live AI Style Variety Switcher">
+          <div class="lvd-header">
+            <div class="lvd-title-wrap">
+              <strong>Instant 4-Style Live Preview</strong>
+              <span class="lvd-pill-live">60fps 540p Proxy · Zero Cloud Render</span>
+            </div>
+            <span id="draftVariantStatus" class="mono-meta">Generating 4 AI presets once from Whisper ASR...</span>
+          </div>
+
+          <div id="draftVariantBar" class="live-variant-bar" role="tablist" aria-label="4 AI Editing Styles">
+            <button type="button" class="lv-tab active" data-variant="high_retention">
+              <span class="lv-tab-title">1. High-Retention Shorts</span>
+              <span class="lv-tab-sub">Tight cuts · Ease-out zoom · Karaoke</span>
+            </button>
+            <button type="button" class="lv-tab" data-variant="clean_docu">
+              <span class="lv-tab-title">2. Clean Documentary</span>
+              <span class="lv-tab-sub">0.35s J/L cuts · Ken Burns · Lower-third</span>
+            </button>
+            <button type="button" class="lv-tab" data-variant="cinematic_look">
+              <span class="lv-tab-title">3. Cinematic Look</span>
+              <span class="lv-tab-sub">Warm film · Cross-dissolve · Wide subs</span>
+            </button>
+            <button type="button" class="lv-tab" data-variant="fast_dynamic">
+              <span class="lv-tab-title">4. Fast Dynamic Cut</span>
+              <span class="lv-tab-sub">Scene-beat cuts · Flash · Kinetic pop</span>
+            </button>
+          </div>
+
+          <div class="lvd-grid">
+            <div class="lvd-meta-box">
+              <div class="live-customizer-row" id="draftCustomizerRow">
+                <label class="lc-group">
+                  <span>Captions</span>
+                  <select id="draftCapSelect" class="lc-select">
+                    <option value="karaoke_bold">Word Karaoke</option>
+                    <option value="subtle_minimal">Lower-Third</option>
+                    <option value="clean_wide">Wide Clean Subs</option>
+                    <option value="kinetic_pop">Kinetic Pop</option>
+                    <option value="none">Captions Off</option>
+                  </select>
+                </label>
+                <label class="lc-group">
+                  <span>Look</span>
+                  <select id="draftColorSelect" class="lc-select">
+                    <option value="vibrant">Vibrant Pop</option>
+                    <option value="clean">Clean Natural</option>
+                    <option value="warm_film">Warm Film</option>
+                    <option value="warm_kodak">Warm Kodak</option>
+                    <option value="teal_cinema">Teal &amp; Orange</option>
+                    <option value="luxury_dark">Luxury Dark</option>
+                    <option value="mono_noir">Mono Noir</option>
+                  </select>
+                </label>
+                <label class="lc-group">
+                  <span>Zoom</span>
+                  <select id="draftZoomSelect" class="lc-select">
+                    <option value="punchy">Hook Punch</option>
+                    <option value="medium">Balanced</option>
+                    <option value="subtle">Ken Burns</option>
+                    <option value="off">Off</option>
+                  </select>
+                </label>
+                <div class="lc-ratio-pills" id="draftRatioPills" role="group" aria-label="Live aspect ratio">
+                  <button type="button" class="lc-ratio-btn" data-aspect="9:16">9:16</button>
+                  <button type="button" class="lc-ratio-btn active" data-aspect="16:9">16:9</button>
+                  <button type="button" class="lc-ratio-btn" data-aspect="1:1">1:1</button>
+                </div>
+              </div>
+
+              <div class="lvd-stats-pills">
+                <span class="lvd-stat" id="draftStatCuts">0 cuts</span>
+                <span class="lvd-stat" id="draftStatDur">0.0s output</span>
+                <span class="lvd-stat" id="draftStatJL">0.0s J/L overlap</span>
+                <span class="lvd-stat" id="draftStatLufs">-14.0 LUFS</span>
+              </div>
+              <p id="draftVariantSummary" class="muted" style="margin: 0; font-size: 12.5px;">Switch presets above or tweak captions, color &amp; zoom live before spending cloud export credits.</p>
+
+              <div class="lvd-actions">
+                <button type="button" id="draftPlayPauseBtn" class="btn-subtle compact-btn">▶ Play Live Preview</button>
+                <button type="button" id="draftExportVariantBtn" class="cta-spark-btn">Export Chosen Style (Cloud FFmpeg) →</button>
+              </div>
+            </div>
+
+            <div class="lp-stage-frame">
+              <div class="lp-viewport" id="draftLiveViewport" data-aspect="16:9">
+                <video id="draftLiveVideo" class="lp-video" controls playsinline preload="metadata"></video>
+                <div id="draftOverlayRoot" class="lp-overlay-root">
+                  <div id="draftTintEl" class="lp-grade-tint"></div>
+                  <div id="draftGrainEl" class="lp-grain-overlay"></div>
+                  <div id="draftFxEl" class="lp-transition-fx"></div>
+                  <div class="lp-top-progress hidden"><i id="draftTopProgFill"></i></div>
+                  <div id="draftHookBanner" class="lp-hook-banner hidden"></div>
+                  <div id="draftCaptionLayer" class="lp-caption-layer"></div>
+                  <span id="draftLiveBadge" class="lp-live-badge">540p Proxy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SPINNING BORDER-BEAM STUDIO COMPOSER -->
+        <form id="editForm" class="composer-shell">
+          <div class="composer-beam-wrap" id="rawDropzone">
+            <div class="composer-beam-spin" aria-hidden="true"></div>
+            <div class="prompt-input-wrapper">
+              <!-- Top bar: Project Name + Dropzone Trigger -->
+              <div class="composer-top-meta">
+                <input id="projectTitle" class="title-inline-input" type="text" placeholder="Untitled AiCUT project — click to rename" />
+                <div class="meta-right">
+                  <button id="clearRawBtn" class="clear-mini-btn hidden" type="button">Clear clips</button>
+                  <span class="drag-hint">Drop clips anywhere here · Click clip thumbs to trim</span>
+                </div>
+              </div>
+
+              <!-- Prompt Editor -->
+              <textarea
+                id="customPrompt"
+                class="prompt-textarea"
+                rows="2"
+                placeholder="Describe your ideal cut in plain English (or leave blank — AiCUT auto-removes silences, retakes & bad takes)..."
+              ></textarea>
+
+              <!-- Smart Plain-English Toggles (Helpful for both Beginners & Pros) -->
+              <div class="smart-toggle-row">
+                <label class="smart-pill-toggle" title="Automatically remove awkward pauses and dead air">
+                  <input id="optRemoveSilence" type="checkbox" checked />
+                  <span>Cut silences</span>
+                </label>
+                <label class="smart-pill-toggle" title="Detect and remove false-start repeated takes">
+                  <input id="optRemoveRetakes" type="checkbox" checked />
+                  <span>Drop retakes</span>
+                </label>
+                <label class="smart-pill-toggle" title="Subtle dynamic punch-in zoom on alternating cuts">
+                  <input id="optDynamicZoom" type="checkbox" checked />
+                  <span>Auto punch-in zoom</span>
+                </label>
+                <label class="smart-pill-toggle" title="Normalize loudness and add studio clarity EQ">
+                  <input id="optVoiceCleanup" type="checkbox" checked />
+                  <span>Studio voice EQ</span>
+                </label>
+                <label class="smart-pill-toggle" title="Layer whoosh transitions and opening bass impact SFX">
+                  <input id="optSfxEnabled" type="checkbox" checked />
+                  <span>Transition SFX</span>
+                </label>
+                <button type="button" id="toggleProDrawerBtn" class="pro-drawer-toggle-btn">
+                  <span>Pro controls</span>
+                  <span id="proDrawerChevron">▾</span>
+                </button>
+              </div>
+
+              <!-- Collapsible Pro Studio Drawer (Captions, Fonts, Motion, Color, Transitions, Audio) -->
+              <div id="proOptionsDrawer" class="pro-options-drawer hidden">
+                <div class="pro-grid">
+                  <div class="pro-field">
+                    <label for="optSilenceTightness">Cut tightness</label>
+                    <select id="optSilenceTightness" class="mode-select compact-sel">
+                      <option value="loose">Natural / Relaxed</option>
+                      <option value="balanced" selected>Balanced (Default)</option>
+                      <option value="tight">Tight Shorts</option>
+                      <option value="ultra">Ultra Snappy</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optZoomStrength">Punch-in zoom</label>
+                    <select id="optZoomStrength" class="mode-select compact-sel">
+                      <option value="off">Off (1.00x)</option>
+                      <option value="subtle">Subtle (1.04x)</option>
+                      <option value="medium" selected>Medium (Auto)</option>
+                      <option value="punchy">Punchy (1.14x)</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optCaptionsMode">Captions mode</label>
+                    <select id="optCaptionsMode" class="mode-select compact-sel">
+                      <option value="auto" selected>Auto (By Preset)</option>
+                      <option value="karaoke_bold">Karaoke Kinetic</option>
+                      <option value="clean_phrase">Clean Phrase</option>
+                      <option value="subtle_minimal">Subtle Minimal</option>
+                      <option value="none">No Captions</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optCaptionTheme">Caption visual theme</label>
+                    <select id="optCaptionTheme" class="mode-select compact-sel">
+                      <option value="auto" selected>Auto (By Preset)</option>
+                      <option value="gold_pop">Gold Pop (Yellow Word)</option>
+                      <option value="black_pill_gold">Hormozi Black-Pill Gold</option>
+                      <option value="editorial_crimson">Editorial Crimson Serif</option>
+                      <option value="coral_punch">Coral Highlighter Pill</option>
+                      <option value="pure_stroke">Pure White Bold Stroke</option>
+                      <option value="soft_vlog">Soft Lowercase Vlog</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optCaptionWordPace">Words per pop</label>
+                    <select id="optCaptionWordPace" class="mode-select compact-sel">
+                      <option value="auto" selected>Auto (By Preset)</option>
+                      <option value="single_punch">1-Word Rapid Punch</option>
+                      <option value="duo_kinetic">2–3 Word Kinetic</option>
+                      <option value="phrase">Full Phrase Flow</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optCaptionFont">Caption font</label>
+                    <select id="optCaptionFont" class="mode-select compact-sel">
+                      <option value="auto" selected>Auto (By Preset)</option>
+                      <option value="poppins_bold">Poppins ExtraBold</option>
+                      <option value="montserrat">Montserrat Black</option>
+                      <option value="bebas_display">Bebas Neue Display</option>
+                      <option value="anton_impact">Anton Bold Impact</option>
+                      <option value="cinzel_serif">Cinzel Luxury Serif</option>
+                      <option value="playfair_serif">Playfair Editorial Serif</option>
+                      <option value="quicksand_soft">Quicksand Soft Rounded</option>
+                      <option value="clean_sans">Clean Sans</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optCaptionPos">Caption position</label>
+                    <select id="optCaptionPos" class="mode-select compact-sel">
+                      <option value="bottom" selected>Lower Third</option>
+                      <option value="center">Center Impact</option>
+                      <option value="top">Upper Third</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optFramingMode">Canvas framing</label>
+                    <select id="optFramingMode" class="mode-select compact-sel">
+                      <option value="auto" selected>Auto (By Preset)</option>
+                      <option value="smart_fill">Smart Fill (AI Face Track)</option>
+                      <option value="blur_canvas">Blur-Canvas Backdrop</option>
+                      <option value="letterbox_dark">Cinema Letterbox Matte</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optTransition">Cut transition</label>
+                    <select id="optTransition" class="mode-select compact-sel">
+                      <option value="auto" selected>Auto (By Preset)</option>
+                      <option value="hard_cut">Crisp Hard Cut</option>
+                      <option value="flash_white">Flash White Strobe</option>
+                      <option value="whip_slide">Whip Pan Motion Blur</option>
+                      <option value="zoom_punch">Zoom Punch Cut</option>
+                      <option value="light_leak">Warm Optical Light Leak</option>
+                      <option value="glitch">Digital Glitch Split</option>
+                      <option value="chromatic_split">Prismatic Chromatic Split</option>
+                      <option value="crossfade">Smooth Crossfade</option>
+                      <option value="dip_black">Dip to Black</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optColorPreset">Color grade LUT</label>
+                    <select id="optColorPreset" class="mode-select compact-sel">
+                      <option value="auto" selected>Auto Grade</option>
+                      <option value="clean">Clean Natural</option>
+                      <option value="skin_soft">Skin Soft Lift</option>
+                      <option value="vibrant">Vibrant Pop</option>
+                      <option value="warm_film">Warm Film</option>
+                      <option value="warm_kodak">Warm Kodak Glow</option>
+                      <option value="vintage_wash">Vintage Analog Wash</option>
+                      <option value="moody">Moody Contrast</option>
+                      <option value="luxury_dark">Dark Luxury Noir</option>
+                      <option value="teal_cinema">Teal &amp; Orange Cinema</option>
+                      <option value="mono_noir">Mono Noir B&amp;W</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optTargetLufs">Loudness</label>
+                    <select id="optTargetLufs" class="mode-select compact-sel">
+                      <option value="auto" selected>Auto (By Preset)</option>
+                      <option value="-13.0">Social Loud (-13 LUFS)</option>
+                      <option value="-14.0">YouTube Std (-14 LUFS)</option>
+                      <option value="-16.0">Podcast / Soft (-16 LUFS)</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optAsrModel">Transcription model</label>
+                    <select id="optAsrModel" class="mode-select compact-sel">
+                      <option value="auto" selected>Auto Best Cached (Instant)</option>
+                      <option value="large-v3-turbo">Whisper Large-v3-Turbo (Max)</option>
+                      <option value="distil-large-v3.5">Distil Large-v3.5 (English Fast)</option>
+                      <option value="medium">Whisper Medium Pro</option>
+                      <option value="small">Whisper Small (Fastest)</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optAsrLang">Spoken language</label>
+                    <select id="optAsrLang" class="mode-select compact-sel">
+                      <option value="auto" selected>Auto Detect</option>
+                      <option value="en">English (Higher Accuracy)</option>
+                      <option value="hi">Hindi</option>
+                      <option value="es">Spanish</option>
+                      <option value="fr">French</option>
+                      <option value="de">German</option>
+                    </select>
+                  </div>
+                  <div class="pro-field">
+                    <label for="optHookBanner">Opening hook banner</label>
+                    <input id="optHookBanner" class="pro-mini-input" type="text" maxlength="55" placeholder="First 2.6s hook headline" />
+                  </div>
+                  <div class="pro-field">
+                    <label for="optTopTopicBanner">Persistent topic pill</label>
+                    <input id="optTopTopicBanner" class="pro-mini-input" type="text" maxlength="55" placeholder="Sticky top topic (Recap/Docu)" />
+                  </div>
+                </div>
+
+                <div class="pro-tech-pills">
+                  <label class="smart-pill-toggle compact-chk" title="OpenCV face & subject detection keeps speakers centered in 9:16 vertical cuts">
+                    <input id="optSmartFaceCrop" type="checkbox" checked />
+                    <span>AI Face Framing</span>
+                  </label>
+                  <label class="smart-pill-toggle compact-chk" title="Never leave static holds >2.5s; adds subtle zoom drift">
+                    <input id="optSmartMotion" type="checkbox" checked />
+                    <span>2.5s Motion Reset</span>
+                  </label>
+                  <label class="smart-pill-toggle compact-chk" title="Speed-ramps B-roll visual cuts up to 1.25x">
+                    <input id="optSpeedRamp" type="checkbox" checked />
+                    <span>Speed-Ramp B-Roll</span>
+                  </label>
+                  <label class="smart-pill-toggle compact-chk" title="Sharpens detail and adds subtle studio focus vignette">
+                    <input id="optOledPop" type="checkbox" checked />
+                    <span>OLED Pop</span>
+                  </label>
+                  <label class="smart-pill-toggle compact-chk" title="Adds subtle 35mm organic film grain texture">
+                    <input id="optFilmGrain" type="checkbox" />
+                    <span>35mm Film Grain</span>
+                  </label>
+                  <label class="smart-pill-toggle compact-chk" title="Adds thin animated retention bar along top edge">
+                    <input id="optProgressBar" type="checkbox" />
+                    <span>Retention Bar</span>
+                  </label>
+                  <label class="smart-pill-toggle compact-chk" title="Tight fade tail for replay loops">
+                    <input id="optLoopEnding" type="checkbox" />
+                    <span>Seamless Loop</span>
+                  </label>
+                  <label class="smart-pill-toggle compact-chk" title="Automatically detect & drop duplicate/copied clips and repeated takes">
+                    <input id="optDedupClips" type="checkbox" checked />
+                    <span>Drop Copied Clips</span>
+                  </label>
+                  <label class="smart-pill-toggle compact-chk" title="Automatically order hooks first, group A-roll cleanly, and weave B-roll">
+                    <input id="optAutoArrange" type="checkbox" checked />
+                    <span>Auto-Arrange Flow</span>
+                  </label>
+                  <label class="smart-pill-toggle compact-chk" title="Librosa beat tracking snaps B-roll visual cuts onto attached music beats">
+                    <input id="optBeatSync" type="checkbox" checked />
+                    <span>Beat-Sync Cuts</span>
+                  </label>
+                  <label class="smart-pill-toggle compact-chk" title="Apply gentle noise reduction before voice leveling">
+                    <input id="optDenoiseAudio" type="checkbox" />
+                    <span>Denoise Room</span>
+                  </label>
+                </div>
+
+                <div class="pro-sliders-row">
+                  <label class="pro-slider-item">
+                    <span>Caption size <strong id="valCapScale">1.0x</strong></span>
+                    <input id="optCaptionScale" type="range" min="0.75" max="1.4" step="0.05" value="1.0" />
+                  </label>
+                  <label class="pro-slider-item">
+                    <span>Brightness <strong id="valBright">0.00</strong></span>
+                    <input id="optBrightOffset" type="range" min="-0.15" max="0.15" step="0.01" value="0" />
+                  </label>
+                  <label class="pro-slider-item">
+                    <span>Contrast <strong id="valContrast">1.00x</strong></span>
+                    <input id="optContrastMult" type="range" min="0.80" max="1.30" step="0.05" value="1.0" />
+                  </label>
+                  <label class="pro-slider-item">
+                    <span>Saturation <strong id="valSat">1.0x</strong></span>
+                    <input id="optSatMult" type="range" min="0.6" max="1.4" step="0.05" value="1.0" />
+                  </label>
+                  <button type="button" id="resetProOptsBtn" class="clear-mini-btn reset-pro-btn">Reset</button>
+                </div>
+              </div>
+
+              <!-- Visual Filmstrip Clips + Reference + Music Attachments -->
+              <div id="attachmentsArea" class="attachments-area hidden">
+                <div id="rawClipList" class="filmstrip-grid"></div>
+
+                <div class="secondary-attachments">
+                  <div id="refChipRow" class="attached-ref hidden">
+                    <span class="ref-pill">
+                      <span class="ref-star">★</span>
+                      <span id="refFileName">reference.mp4</span>
+                      <span id="refAnalyzeStatus" class="ref-dna-pill">Analyzing Style DNA...</span>
+                      <button id="clearRefBtn" type="button" class="pill-x" title="Remove reference">✕</button>
+                    </span>
+                  </div>
+                  <div id="musicChipRow" class="attached-music hidden">
+                    <span class="music-pill">
+                      <span>♪</span>
+                      <span id="musicFileName">track.mp3</span>
+                      <input id="musicVolume" class="mini-slider" type="range" min="0.06" max="0.45" step="0.02" value="0.18" title="Background music volume" />
+                      <button id="clearMusicBtn" type="button" class="pill-x" title="Remove music">✕</button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Extracted Reference Style DNA Panel -->
+              <div id="refDnaPanel" class="dna-inline-panel hidden">
+                <div id="refDnaGrid" class="dna-grid"></div>
+                <p id="refAiNotes" class="dna-notes"></p>
+              </div>
+
+              <!-- Composer Footer Toolbar -->
+              <div class="actions-container">
+                <div class="left-actions">
+                  <input id="rawInput" type="file" accept="video/*" multiple hidden />
+                  <input id="refInput" type="file" accept="video/*" hidden />
+                  <input id="musicInput" type="file" accept="audio/*" hidden />
+
+                  <button id="addRawBtn" class="action-icon-pill primary-attach" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span>Raw clips</span>
+                  </button>
+
+                  <button id="addRefBtn" class="action-icon-pill" type="button">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span>Reference video</span>
+                  </button>
+
+                  <button id="addMusicBtn" class="action-icon-pill" type="button">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <path d="M9 18V5l12-2v13"></path>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                    <span>Music</span>
+                  </button>
+                </div>
+
+                <div class="right-actions">
+                  <select id="styleSelect" class="mode-select" title="Editing type">
+                    <option value="auto" selected>✨ Auto AI Picks Style</option>
+                    <optgroup label="Shorts &amp; Fast Social">
+                      <option value="viral_short">Viral Short-Form (Gold Karaoke)</option>
+                      <option value="hormozi_pill">Hormozi Black-Pill Kinetic</option>
+                      <option value="ugc_ad">UGC / Product Ad</option>
+                      <option value="speed_montage">Car / Action Speed-Ramp</option>
+                      <option value="velocity_fx">Velocity Flash Beat-Sync</option>
+                    </optgroup>
+                    <optgroup label="Story, Docu &amp; Explainer">
+                      <option value="dark_luxury">Dark Luxury Editorial (Noir Serif)</option>
+                      <option value="docu_thriller">2.5D Docu Thriller (Letterbox)</option>
+                      <option value="scrapbook_edu">Scrapbook / Creator Explainer</option>
+                    </optgroup>
+                    <optgroup label="Recap, Vlog &amp; Tactile">
+                      <option value="blur_recap">Blur-Canvas Story Recap</option>
+                      <option value="aesthetic_vlog">Aesthetic Soft Mini-Vlog</option>
+                      <option value="asmr_macro">Macro ASMR Tactile Cuts</option>
+                    </optgroup>
+                    <optgroup label="Podcast &amp; YouTube Landscape">
+                      <option value="podcast_clip">Podcast Quote Spotlight (4:5)</option>
+                      <option value="talking_head">Clean Talking Head (16:9)</option>
+                      <option value="cinematic">Cinematic Montage (16:9)</option>
+                    </optgroup>
+                  </select>
+
+                  <div class="composer-aspect-pills" id="composerAspectPills" role="group" aria-label="Aspect ratio preset">
+                    <button type="button" class="aspect-pill active" data-aspect="auto">Auto</button>
+                    <button type="button" class="aspect-pill" data-aspect="9:16">9:16 Reels</button>
+                    <button type="button" class="aspect-pill" data-aspect="16:9">16:9 YouTube</button>
+                    <button type="button" class="aspect-pill" data-aspect="1:1">1:1 Square</button>
+                    <button type="button" class="aspect-pill" data-aspect="4:5">4:5 Feed</button>
+                  </div>
+
+                  <select id="aspectSelect" class="mode-select hidden" title="Aspect ratio">
+                    <option value="auto">Auto Ratio</option>
+                    <option value="9:16">9:16 Reels</option>
+                    <option value="16:9">16:9 YouTube</option>
+                    <option value="1:1">1:1 Square</option>
+                    <option value="4:5">4:5 Feed</option>
+                  </select>
+
+                  <select id="durationSelect" class="mode-select" title="Target duration">
+                    <option value="auto">Auto Length</option>
+                    <option value="under_30">&lt; 30s</option>
+                    <option value="under_60">&lt; 60s</option>
+                    <option value="under_180">2-3 min</option>
+                    <option value="full">Full Cut</option>
+                    <option value="match_reference">Match Ref</option>
+                  </select>
+
+                  <button id="submitBtn" class="cta-spark-btn" type="submit">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" fill="currentColor"/>
+                    </svg>
+                    <span id="submitBtnText">Generate edit</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="formError" class="error-banner hidden"></div>
+        </form>
+
+        <!-- QUICK STYLE CHIPS -->
+        <div class="features-row">
+          <button type="button" class="feature-chip" data-style="viral_short" data-aspect="9:16" data-dur="under_60" data-prompt="Cut all dead pauses and mistakes, open with the strongest hook, bold kinetic captions, snappy zoom rhythm.">
+            <span class="chip-dot cyan"></span>
+            <span>Viral 9:16 Reel</span>
+          </button>
+
+          <button type="button" class="feature-chip" data-style="hormozi_pill" data-aspect="9:16" data-dur="under_30" data-prompt="Hormozi black pill captions, aggressive pause cleanup, punchy zoom resets & flash-white transitions.">
+            <span class="chip-dot amber"></span>
+            <span>Hormozi Black-Pill</span>
+          </button>
+
+          <button type="button" class="feature-chip" data-style="dark_luxury" data-aspect="9:16" data-dur="under_60" data-prompt="Dark luxury monochrome noir grade, Cinzel serif white captions with crimson highlight, film grain & dip to black.">
+            <span class="chip-dot indigo"></span>
+            <span>Dark Luxury Noir</span>
+          </button>
+
+          <button type="button" class="feature-chip" data-style="docu_thriller" data-aspect="9:16" data-dur="under_60" data-prompt="Magnates-style 2.5D docu thriller, teal-cinema letterbox bars, 35mm grain & suspense pacing.">
+            <span class="chip-dot coral"></span>
+            <span>2.5D Docu Thriller</span>
+          </button>
+
+          <button type="button" class="feature-chip" data-style="blur_recap" data-aspect="9:16" data-dur="under_60" data-prompt="Keep wide footage framed cleanly inside a Gaussian blur canvas backdrop with punchy single-word captions.">
+            <span class="chip-dot cyan"></span>
+            <span>Blur Story Recap</span>
+          </button>
+
+          <button type="button" class="feature-chip" data-style="aesthetic_vlog" data-aspect="9:16" data-dur="under_60" data-prompt="Soft Kodak film aesthetic, lowercase rounded serif notes, warm crossfades without harsh SFX.">
+            <span class="chip-dot green"></span>
+            <span>Soft Kodak Vlog</span>
+          </button>
+
+          <button type="button" class="feature-chip" data-style="talking_head" data-aspect="16:9" data-dur="full" data-prompt="Remove awkward pauses and bad retakes while preserving natural delivery and crisp clean captions.">
+            <span class="chip-dot indigo"></span>
+            <span>Founder Talking Head</span>
+          </button>
+
+          <button type="button" class="feature-chip" id="chipCloneRef">
+            <span class="chip-dot star"></span>
+            <span>Clone Reference Feel</span>
+          </button>
+        </div>
+
+        <!-- HORIZON GLOW DIVIDER -->
+        <div class="studio-horizon" aria-hidden="true"></div>
+
+        <!-- LIVE REFERENCE SHOWCASE GALLERY (Watch Running Styles & 1-Click Clone) -->
+        <section class="showcase-section" id="showcaseSection">
+          <div class="showcase-head-row">
+            <div>
+              <h2 class="showcase-title">Style Reference Library (12 Live Recipes)</h2>
+              <p class="showcase-sub">Watch live rendered YouTube Shorts, Reels &amp; Creator edits — filter by archetype, hover or watch with sound, then click <strong>Clone Style</strong>.</p>
+            </div>
+            <div class="apps-filter-bar" id="showcaseFilterBar">
+              <button type="button" class="filter-tab active" data-sfilter="all">All 12</button>
+              <button type="button" class="filter-tab" data-sfilter="shorts">Fast Shorts</button>
+              <button type="button" class="filter-tab" data-sfilter="docu">Docu &amp; Noir</button>
+              <button type="button" class="filter-tab" data-sfilter="recap">Recap &amp; Vlog</button>
+              <button type="button" class="filter-tab" data-sfilter="landscape">16:9 / 4:5</button>
+            </div>
+          </div>
+          <div id="showcaseGrid" class="showcase-grid"></div>
+        </section>
+
+        <!-- GALLERY / MY EDITS PANEL -->
+        <section class="gallery-apps-section" id="gallerySection">
+          <div class="gallery-toolbar">
+            <div class="apps-filter-bar" id="filterBar">
+              <button type="button" class="filter-tab active" data-filter="all">My edits</button>
+              <button type="button" class="filter-tab" data-filter="9:16">9:16 Shorts</button>
+              <button type="button" class="filter-tab" data-filter="16:9">16:9 Video</button>
+            </div>
+            <button type="button" class="browse-link" id="refreshGalleryBtn">Refresh edits →</button>
+          </div>
+
+          <div id="historyGrid" class="gallery-apps-grid"></div>
+        </section>
+      </div>
+
+      <!-- WORKBENCH VIEW (Live Processing Theater + Split Pro Output Inspector) -->
+      <div id="workbenchView" class="workbench hidden">
+        <div class="workbench-topbar">
+          <button type="button" class="btn-subtle" id="backToHomeBtn">← Back to Studio</button>
+          <div class="wb-title-wrap">
+            <span id="wbStatusPill" class="wb-pill">Processing</span>
+            <h2 id="wbTitle">Untitled Edit</h2>
+          </div>
+          <div class="wb-actions-right">
+            <div id="exportActionGroup" class="export-action-group hidden">
+              <a id="downloadSrtBtn" class="btn-subtle" href="#" download>.SRT Captions</a>
+              <a id="downloadXmlBtn" class="btn-subtle" href="#" download>Resolve/FCP XML</a>
+              <a id="downloadJsonBtn" class="btn-subtle" href="#" download>Report JSON</a>
+            </div>
+            <a id="downloadBtn" class="cta-spark-btn hidden" href="#" download>Download MP4</a>
+          </div>
+        </div>
+
+        <!-- Processing Theater -->
+        <div id="progressView" class="progress-card-beam">
+          <div class="beam-spin-bg" aria-hidden="true"></div>
+          <div class="progress-card">
+            <div class="progress-head">
+              <div class="spinner"></div>
+              <div>
+                <h3 id="progressTitle">Editing your footage...</h3>
+                <p id="progressStage" class="muted">Starting pipeline...</p>
+              </div>
+              <div class="progress-stats-right">
+                <span id="progressEta" class="mono-meta"></span>
+                <span id="progressElapsed" class="mono-meta">0s</span>
+                <span id="progressPct" class="pct-pill">4%</span>
+                <button type="button" id="cancelExportBtn" class="btn-subtle compact-btn cancel-btn" title="Cancel active job">Cancel</button>
+              </div>
+            </div>
+
+            <div class="progress-track">
+              <div id="progressBar" class="progress-fill" style="width: 4%"></div>
+            </div>
+
+            <canvas id="renderWaveCanvas" class="render-wave-canvas" width="620" height="44"></canvas>
+
+            <div class="live-checklist">
+              <div class="chk" data-min="5">1. Probing raw clips &amp; normalizing audio/video streams</div>
+              <div class="chk" data-min="20">2. Extracting Reference Style DNA (cut rhythm, color, loudness)</div>
+              <div class="chk" data-min="32">3. Transcribing speech words &amp; indexing B-roll scenes</div>
+              <div class="chk" data-min="45">4. AI Director assembling timeline &amp; rendering cuts</div>
+              <div class="chk" data-min="82">5. Burning synced captions &amp; mastering final MP4</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Result Workbench -->
+        <div id="resultView" class="split-workbench hidden">
+          <div class="wb-left">
+            <div class="metrics-grid">
+              <div class="metric-tile spotlight-card">
+                <span>Raw → Final</span>
+                <strong id="mDuration">0s → 0s</strong>
+              </div>
+              <div class="metric-tile spotlight-card">
+                <span>Time Saved</span>
+                <strong id="mSaved">0s</strong>
+              </div>
+              <div class="metric-tile spotlight-card">
+                <span>Resolution</span>
+                <strong id="mResolution">1080x1920</strong>
+              </div>
+              <div class="metric-tile spotlight-card">
+                <span>AI Brain</span>
+                <strong id="mBrain">Local Engine</strong>
+              </div>
+            </div>
+
+            <div class="wb-card spotlight-card">
+              <div class="wb-card-head">
+                <span class="wb-card-title">AI Director &amp; Mastering Telemetry</span>
+                <span id="wbAudioTelemetry" class="wb-audio-pill">-14.0 LUFS</span>
+              </div>
+              <p id="resSummaryText" class="wb-summary"></p>
+            </div>
+
+            <div id="wbSpeedCard" class="wb-card spotlight-card hidden" aria-label="Cloud Render Speed Benchmark">
+              <div class="wb-card-head">
+                <span class="wb-card-title">Cloud Render Speed</span>
+                <div class="wb-speed-pills">
+                  <span id="speedEncoderBadge" class="wb-audio-pill">libx264</span>
+                  <span id="speedFactorBadge" class="wb-speed-pill">1.00x realtime</span>
+                </div>
+              </div>
+              <div class="speed-metrics-row">
+                <div class="speed-cell">
+                  <span>Proxy</span>
+                  <strong id="speedProxyVal">—</strong>
+                </div>
+                <div class="speed-cell">
+                  <span>Whisper</span>
+                  <strong id="speedTranscribeVal">—</strong>
+                </div>
+                <div class="speed-cell">
+                  <span>Audio</span>
+                  <strong id="speedAudioVal">—</strong>
+                </div>
+                <div class="speed-cell">
+                  <span>FFmpeg</span>
+                  <strong id="speedRenderVal">—</strong>
+                </div>
+                <div class="speed-cell is-total">
+                  <span>Total</span>
+                  <strong id="speedTotalVal">—</strong>
+                </div>
+              </div>
+              <div id="speedCompareNote" class="speed-compare-note">Benchmark ready — compare across runs.</div>
+            </div>
+
+            <div class="wb-card spotlight-card">
+              <div class="wb-card-head">
+                <span class="wb-card-title">Live Look Preview &amp; Finish</span>
+                <span class="mono-meta">Instant CSS preview · Re-render bakes look</span>
+              </div>
+              <div class="wb-look-row">
+                <select id="wbLookGrade" class="mode-select compact-sel" title="Preview & apply color LUT">
+                  <option value="clean">Clean Natural</option>
+                  <option value="skin_soft">Skin Soft Lift</option>
+                  <option value="vibrant">Vibrant Pop</option>
+                  <option value="warm_film">Warm Film</option>
+                  <option value="warm_kodak">Warm Kodak Glow</option>
+                  <option value="vintage_wash">Vintage Analog Wash</option>
+                  <option value="moody">Moody Contrast</option>
+                  <option value="luxury_dark">Dark Luxury Noir</option>
+                  <option value="teal_cinema">Teal &amp; Orange Cinema</option>
+                  <option value="mono_noir">Mono Noir B&amp;W</option>
+                </select>
+                <select id="wbLookTrans" class="mode-select compact-sel" title="Switch cut transition shader">
+                  <option value="hard_cut">Hard Cut</option>
+                  <option value="flash_white">Flash White</option>
+                  <option value="whip_slide">Whip Pan Blur</option>
+                  <option value="zoom_punch">Zoom Punch</option>
+                  <option value="light_leak">Light Leak</option>
+                  <option value="glitch">Glitch Split</option>
+                  <option value="chromatic_split">Chromatic Split</option>
+                  <option value="crossfade">Crossfade</option>
+                  <option value="dip_black">Dip Black</option>
+                </select>
+                <label class="smart-pill-toggle compact-chk" title="Toggle 35mm film grain">
+                  <input id="wbLookGrain" type="checkbox" />
+                  <span>Grain</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="wb-card spotlight-card">
+              <div class="wb-card-title">Instant Prompt Re-Edit</div>
+              <p class="wb-sub">Reuses your uploaded footage without re-uploading.</p>
+              <div class="reedit-selects">
+                <select id="reeditStyle" class="mode-select">
+                  <option value="auto">✨ Auto AI Picks Style</option>
+                  <optgroup label="Shorts &amp; Fast Social">
+                    <option value="viral_short">Viral Short-Form</option>
+                    <option value="hormozi_pill">Hormozi Black-Pill</option>
+                    <option value="ugc_ad">UGC / Product Ad</option>
+                    <option value="speed_montage">Action Speed-Ramp</option>
+                    <option value="velocity_fx">Velocity Beat-Sync</option>
+                  </optgroup>
+                  <optgroup label="Story, Docu &amp; Explainer">
+                    <option value="dark_luxury">Dark Luxury Editorial</option>
+                    <option value="docu_thriller">2.5D Docu Thriller</option>
+                    <option value="scrapbook_edu">Scrapbook Explainer</option>
+                  </optgroup>
+                  <optgroup label="Recap, Vlog &amp; Tactile">
+                    <option value="blur_recap">Blur-Canvas Recap</option>
+                    <option value="aesthetic_vlog">Aesthetic Mini-Vlog</option>
+                    <option value="asmr_macro">Macro ASMR Cuts</option>
+                  </optgroup>
+                  <optgroup label="Podcast &amp; YouTube">
+                    <option value="podcast_clip">Podcast Quote Clip</option>
+                    <option value="talking_head">Clean Talking Head</option>
+                    <option value="cinematic">Cinematic Montage</option>
+                  </optgroup>
+                </select>
+                <select id="reeditDur" class="mode-select">
+                  <option value="auto">Auto Length</option>
+                  <option value="under_30">&lt; 30s</option>
+                  <option value="under_60">&lt; 60s</option>
+                  <option value="under_180">2-3 min</option>
+                  <option value="full">Full Cut</option>
+                </select>
+              </div>
+              <div class="quick-tweak-chips">
+                <button type="button" class="tweak-chip" data-tweak="Cut tighter and faster, under 30 seconds.">Tighter &lt;30s</button>
+                <button type="button" class="tweak-chip" data-tweak="No captions, clean cinematic look.">No captions</button>
+                <button type="button" class="tweak-chip" data-tweak="Keep full clean cut without dropping points.">Keep full</button>
+              </div>
+              <div class="reedit-prompt-row">
+                <input id="reeditPrompt" class="wb-input" type="text" placeholder="e.g., Under 30s, add J-cuts, black pill captions, whip transitions..." />
+                <button id="previewDiffBtn" class="btn-subtle compact-btn" type="button" title="Preview proposed EDL changes before rendering">Preview Diff</button>
+                <button id="reeditBtn" class="cta-spark-btn" type="button">Re-Edit</button>
+              </div>
+
+              <!-- AI Co-Pilot EDL Diff Preview (Apply / Revert) -->
+              <div id="aiDiffCard" class="ai-diff-card hidden">
+                <div class="adc-head">
+                  <strong>Proposed EDL Diff</strong>
+                  <span id="aiDiffHeadline" class="mono-meta"></span>
+                </div>
+                <p id="aiDiffSummary" class="adc-summary"></p>
+                <ul id="aiDiffList" class="adc-list"></ul>
+                <div class="adc-actions">
+                  <button type="button" id="revertDiffBtn" class="btn-subtle compact-btn">Revert</button>
+                  <button type="button" id="applyDiffBtn" class="cta-spark-btn compact-cta">Apply to Timeline</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="wb-card">
+              <div class="wb-card-head">
+                <span class="wb-card-title">Pro Multi-Track Timeline &amp; Captions</span>
+                <div class="timeline-head-right">
+                  <span id="timelinePlayheadTc" class="mono-meta">0.0s</span>
+                  <span id="cutCountLabel" class="mono-meta">0 cuts</span>
+                  <button type="button" id="enableAllCutsBtn" class="mini-act-btn">Enable all</button>
+                </div>
+              </div>
+
+              <!-- NLE Timeline Toolbar: Undo/Redo, Split, Ripple Delete, Snap, Zoom -->
+              <div class="nle-pro-toolbar">
+                <div class="nle-tool-group">
+                  <button type="button" id="undoBtn" class="mini-act-btn" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
+                  <button type="button" id="redoBtn" class="mini-act-btn" title="Redo (Ctrl+Shift+Z)" disabled>↷ Redo</button>
+                  <button type="button" id="splitCutBtn" class="mini-act-btn" title="Split segment at playhead (S or Ctrl+B)">✂ Split</button>
+                  <button type="button" id="rippleDeleteBtn" class="mini-act-btn" title="Ripple delete selected cut (Delete)">⌫ Ripple</button>
+                </div>
+                <div class="nle-tool-group">
+                  <button type="button" id="snapToggleBtn" class="mini-act-btn active" title="Toggle magnetic playhead/edge snapping">🧲 Snap</button>
+                  <button type="button" id="zoomOutBtn" class="mini-act-btn" title="Zoom out timeline (-)">−</button>
+                  <span id="zoomLevelLabel" class="mono-meta">1.0x</span>
+                  <button type="button" id="zoomInBtn" class="mini-act-btn" title="Zoom in timeline (+)">+</button>
+                </div>
+              </div>
+
+              <div id="timelineScrubWrap" class="timeline-scrub-wrap" title="Master timeline overview">
+                <div id="timelineStrip" class="timeline-strip"></div>
+                <div id="timelinePlayhead" class="timeline-playhead"></div>
+              </div>
+
+              <!-- Multi-Track Video / Audio Waveform / Caption / Keyframe Lanes -->
+              <div id="multiTrackTimeline" class="multitrack-timeline">
+                <div class="mt-labels">
+                  <span class="mt-lbl-head">TIME</span>
+                  <span class="mt-lbl">V1</span>
+                  <span class="mt-lbl">A1</span>
+                  <span class="mt-lbl">T1</span>
+                  <span class="mt-lbl">K1</span>
+                </div>
+                <div class="mt-scroll">
+                  <div id="mtInner" class="mt-inner">
+                    <div id="timelineRuler" class="mt-ruler"></div>
+                    <div id="mtPlayhead" class="mt-playhead"></div>
+                    <div id="trackV1Lane" class="mt-lane"></div>
+                    <div id="trackA1Lane" class="mt-lane"></div>
+                    <div id="trackT1Lane" class="mt-lane"></div>
+                    <div id="trackK1Lane" class="mt-lane"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="cutsList" class="cuts-list"></div>
+              <div id="applyCutsBar" class="apply-cuts-bar hidden">
+                <span class="mono-meta" id="dirtyCutsNote">Timeline / look modified — fast render preserves cached AI transcript</span>
+                <button type="button" id="applyCutsBtn" class="cta-spark-btn compact-cta">Render custom cuts &amp; look</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wb-right">
+            <!-- STUDIO LIVE AI VARIANT SWITCHER & REALTIME CUSTOMIZER (0 Cloud Render Until Export) -->
+            <div id="wbVariantBar" class="live-variant-bar" role="tablist" aria-label="Workbench Live AI Styles">
+              <button type="button" class="lv-tab" data-variant="high_retention">
+                <span class="lv-tab-title">1. High-Retention Shorts</span>
+                <span class="lv-tab-sub">Tight cuts · Ease-out zoom</span>
+              </button>
+              <button type="button" class="lv-tab" data-variant="clean_docu">
+                <span class="lv-tab-title">2. Clean Documentary</span>
+                <span class="lv-tab-sub">0.35s J/L · Ken Burns</span>
+              </button>
+              <button type="button" class="lv-tab" data-variant="cinematic_look">
+                <span class="lv-tab-title">3. Cinematic Look</span>
+                <span class="lv-tab-sub">Warm grade · Dissolves</span>
+              </button>
+              <button type="button" class="lv-tab" data-variant="fast_dynamic">
+                <span class="lv-tab-title">4. Fast Dynamic Cut</span>
+                <span class="lv-tab-sub">Beat cuts · Kinetic pop</span>
+              </button>
+            </div>
+
+            <div id="wbCustomizerRow" class="live-customizer-row">
+              <label class="lc-group">
+                <span>Captions</span>
+                <select id="wbCustomCaptions" class="lc-select" title="Live caption preset">
+                  <option value="karaoke_bold">Word Karaoke</option>
+                  <option value="subtle_minimal">Lower-Third</option>
+                  <option value="clean_wide">Wide Clean Subs</option>
+                  <option value="kinetic_pop">Kinetic Pop</option>
+                  <option value="none">Off</option>
+                </select>
+              </label>
+              <label class="lc-group">
+                <span>Look</span>
+                <select id="wbCustomColor" class="lc-select" title="Live color look">
+                  <option value="vibrant">Vibrant Pop</option>
+                  <option value="clean">Clean Natural</option>
+                  <option value="warm_film">Warm Film</option>
+                  <option value="warm_kodak">Warm Kodak</option>
+                  <option value="teal_cinema">Teal &amp; Orange</option>
+                  <option value="luxury_dark">Luxury Dark</option>
+                  <option value="mono_noir">Mono Noir</option>
+                </select>
+              </label>
+              <label class="lc-group">
+                <span>Zoom</span>
+                <select id="wbCustomZoom" class="lc-select" title="Live zoom intensity">
+                  <option value="punchy">Hook Punch</option>
+                  <option value="medium">Balanced</option>
+                  <option value="subtle">Ken Burns</option>
+                  <option value="off">Off</option>
+                </select>
+              </label>
+              <div class="lc-ratio-pills" id="wbCustomAspectPills" role="group" aria-label="Workbench live aspect ratio">
+                <button type="button" class="lc-ratio-btn" data-aspect="9:16">9:16</button>
+                <button type="button" class="lc-ratio-btn" data-aspect="16:9">16:9</button>
+                <button type="button" class="lc-ratio-btn" data-aspect="1:1">1:1</button>
+              </div>
+            </div>
+
+            <div class="preview-toolbar">
+              <div class="ab-compare-tabs" role="group" aria-label="Compare source and edited video">
+                <button type="button" class="ab-tab active" data-source="edited">Edited AI Cut</button>
+                <button type="button" class="ab-tab" data-source="raw">Raw Source</button>
+                <button type="button" class="ab-tab" data-source="variant_live">Live 540p Style</button>
+              </div>
+              <select id="rawCompareSelect" class="mode-select compact-sel hidden" title="Choose raw clip to preview"></select>
+              <div class="preview-tools-right">
+                <button type="button" id="snapFrameBtn" class="btn-subtle compact-btn" title="Capture current video frame as PNG thumbnail">Snap PNG</button>
+                <button type="button" id="safeZoneToggleBtn" class="btn-subtle compact-btn" title="Show TikTok/Reels/Shorts UI safe zone overlay">Safe Zones</button>
+                <div class="speed-pills" title="Playback speed">
+                  <button type="button" class="spd-btn active" data-speed="1">1x</button>
+                  <button type="button" class="spd-btn" data-speed="1.25">1.25x</button>
+                  <button type="button" class="spd-btn" data-speed="1.5">1.5x</button>
+                </div>
+              </div>
+            </div>
+            <div class="preview-canvas">
+              <div id="shuttleHudBadge" class="shuttle-hud-badge hidden"></div>
+              <div class="lp-stage-frame" style="padding:0; background:#07070c; border-radius:0;">
+                <div class="lp-viewport" id="studioLiveViewport" data-aspect="auto-native">
+                  <video id="resultVideo" class="lp-video" controls playsinline preload="metadata"></video>
+                  <div id="studioOverlayRoot" class="lp-overlay-root hidden">
+                    <div id="studioTintEl" class="lp-grade-tint"></div>
+                    <div id="studioGrainEl" class="lp-grain-overlay"></div>
+                    <div id="studioFxEl" class="lp-transition-fx"></div>
+                    <div class="lp-top-progress hidden"><i id="studioTopProgFill"></i></div>
+                    <div id="studioHookBanner" class="lp-hook-banner hidden"></div>
+                    <div id="studioCaptionLayer" class="lp-caption-layer"></div>
+                    <span id="studioLiveBadge" class="lp-live-badge">540p Live</span>
+                  </div>
+                </div>
+              </div>
+              <!-- 9:16 Reels / Shorts / TikTok UI Safe-Zone Guide Overlay -->
+              <div id="safeZoneOverlay" class="safe-zone-overlay hidden" aria-hidden="true">
+                <div class="sz-top-bar">REELS / SHORTS SAFE TOP (Header icons)</div>
+                <div class="sz-right-rail">
+                  <span>♥</span>
+                  <span>💬</span>
+                  <span>↗</span>
+                </div>
+                <div class="sz-bottom-bar">CAPTION &amp; UI DESCRIPTION ZONE — Keep faces above</div>
+                <div class="sz-center-guide"></div>
+              </div>
+            </div>
+            <div class="player-shortcuts-hint mono-meta">
+              <kbd>Space</kbd> Play · <kbd>J/K/L</kbd> Shuttle · <kbd>S</kbd>/<kbd>Ctrl+B</kbd> Split · <kbd>Del</kbd> Ripple · <kbd>Ctrl+Z</kbd> Undo · <kbd>+/-</kbd> Zoom
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- CLIP INSPECTOR & TRIM MODAL -->
+  <div id="clipInspectorModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeClipBackdrop"></div>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="clipInspectTitle">Inspect &amp; Trim Clip</h3>
+        <button id="closeClipModalBtn" class="icon-only-btn" type="button">✕</button>
+      </div>
+      <div class="inspector-video-wrap">
+        <video id="inspectorVideo" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="inspector-controls">
+        <div class="trim-bar-row">
+          <div class="trim-input-group">
+            <label for="clipTrimStartInput">Trim In (sec)</label>
+            <div class="trim-btn-row">
+              <input id="clipTrimStartInput" class="pro-mini-input" type="number" min="0" step="0.1" value="0" />
+              <button type="button" id="setInNowBtn" class="btn-subtle compact-btn">Set In (Playhead)</button>
+            </div>
+          </div>
+          <div class="trim-input-group">
+            <label for="clipTrimEndInput">Trim Out (sec · 0 = End)</label>
+            <div class="trim-btn-row">
+              <input id="clipTrimEndInput" class="pro-mini-input" type="number" min="0" step="0.1" value="0" />
+              <button type="button" id="setOutNowBtn" class="btn-subtle compact-btn">Set Out (Playhead)</button>
+            </div>
+          </div>
+        </div>
+        <div class="trim-bar-row">
+          <div class="trim-input-group">
+            <label for="clipRoleSelect">Track Role</label>
+            <select id="clipRoleSelect" class="mode-select compact-sel">
+              <option value="auto">Auto Detect Speech / B-Roll</option>
+              <option value="aroll">Force Speech (A-Roll)</option>
+              <option value="broll">Silent Visual Cutaway (B-Roll)</option>
+            </select>
+          </div>
+          <div class="trim-input-group">
+            <label>Audio State</label>
+            <label class="smart-pill-toggle">
+              <input id="clipMutedChk" type="checkbox" />
+              <span>Mute clip audio</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="resetClipTrimBtn" class="btn-subtle" type="button">Reset clip</button>
+        <button id="saveClipTrimBtn" class="cta-spark-btn" type="button">Apply to clip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC BROWSER & API SEARCH MODAL -->
+  <div id="musicModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeMusicBackdrop"></div>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>Soundtrack &amp; Music API Library</h3>
+        <button id="closeMusicModalBtn" class="icon-only-btn" type="button">✕</button>
+      </div>
+      <div class="music-modal-tabs">
+        <div class="apps-filter-bar" id="musicSourceTabs">
+          <button type="button" class="filter-tab active" data-mtab="builtin">Studio Beats</button>
+          <button type="button" class="filter-tab" data-mtab="api">Search Music API</button>
+        </div>
+        <button type="button" id="uploadLocalMusicBtn" class="btn-subtle compact-btn">Upload Local MP3/WAV</button>
+      </div>
+
+      <div id="musicApiSearchRow" class="music-search-bar hidden">
+        <input id="musicSearchInput" class="pro-mini-input" type="text" placeholder="Search mood, genre, or beat (e.g., phonk, lofi, cinematic, upbeat)..." />
+        <button id="musicSearchSubmitBtn" class="cta-spark-btn compact-cta" type="button">Search</button>
+      </div>
+      <div id="musicQuickTags" class="music-quick-tags hidden">
+        <button type="button" class="tweak-chip" data-mq="upbeat electronic">Upbeat</button>
+        <button type="button" class="tweak-chip" data-mq="lofi beat chill">Lo-Fi Chill</button>
+        <button type="button" class="tweak-chip" data-mq="dark phonk drift">Phonk / Action</button>
+        <button type="button" class="tweak-chip" data-mq="cinematic epic ambient">Cinematic</button>
+        <button type="button" class="tweak-chip" data-mq="acoustic corporate tech">Tech Vlog</button>
+      </div>
+
+      <div id="musicTracksList" class="music-tracks-list"></div>
+
+      <div class="music-preview-bar hidden" id="musicPreviewBar">
+        <span id="musicPreviewLabel" class="mono-meta">Previewing track...</span>
+        <audio id="musicPreviewAudio" controls></audio>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOWCASE REFERENCE VIDEO PLAYER MODAL -->
+  <div id="showcasePlayerModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeShowcaseBackdrop"></div>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="scModalTitle">Reference Preview</h3>
+        <button id="closeShowcaseModalBtn" class="icon-only-btn" type="button">✕</button>
+      </div>
+      <div class="inspector-video-wrap">
+        <video id="showcaseModalVideo" controls playsinline></video>
+      </div>
+      <p id="scModalDesc" class="muted" style="margin: 0 0 12px;"></p>
+      <div class="modal-actions">
+        <button id="scModalCloneBtn" class="cta-spark-btn" type="button">Clone This Style ★</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeSettingsBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>AI &amp; Media API Settings</h3>
+        <button id="closeSettingsBtn" class="icon-only-btn" type="button">✕</button>
+      </div>
+      <p class="muted">
+        AiCUT runs locally with FFmpeg + Whisper AI and Openverse/iTunes zero-auth music search. Add optional API keys below for Gemini Multimodal Director or Freesound direct HQ search.
+      </p>
+      <div class="modal-field">
+        <label for="geminiKeyInput">Gemini API Key (optional · stored locally)</label>
+        <input id="geminiKeyInput" class="wb-input" type="password" placeholder="AIza..." />
+        <div id="geminiStatusHint" class="mono-meta" style="margin-top: 6px;"></div>
+      </div>
+      <div class="modal-field">
+        <label for="freesoundKeyInput">Freesound API Key (optional · music/SFX API)</label>
+        <input id="freesoundKeyInput" class="wb-input" type="password" placeholder="Optional Freesound Token..." />
+        <div id="freesoundStatusHint" class="mono-meta" style="margin-top: 6px;"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="clearKeyBtn" class="btn-subtle" type="button">Clear keys</button>
+        <button id="saveKeyBtn" class="cta-spark-btn" type="button">Save settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RAYCAST COMMAND PALETTE -->
+  <div id="cmdPalette" class="cmd-modal hidden" role="dialog" aria-modal="true">
+    <div class="cmd-backdrop" id="cmdBackdrop"></div>
+    <div class="cmd-box">
+      <div class="cmd-input-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="cmdSearchInput" type="text" placeholder="Run command, switch preset, attach media..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <div id="studioToastContainer" class="studio-toast-stack" aria-live="polite"></div>
+
+  <script src="/static/js/runtime_config.js"></script>
+  <script src="/static/js/api_client.js"></script>
+  <script src="/static/app.js"></script>
+  <script type="module" src="/static/js/studio_controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build_static_config.js",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/static/:path*",
+      "destination": "/app/static/:path*"
+    },
+    {
+      "source": "/studio",
+      "destination": "/app/static/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/app/static/projects.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/app/static/login.html"
+    },
+    {
+      "source": "/",
+      "destination": "/app/static/landing.html"
+    },
+    {
+      "source": "/:path((?!api/|static/|assets/|app/).*)",
+      "destination": "/app/static/landing.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/static/js/runtime_config.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    }
+  ]
+}
